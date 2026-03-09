@@ -1,0 +1,406 @@
+<!-- CO1: HTML document structure -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readify - Digital Library</title>
+  <!-- CO5: SEO meta tags -->
+  <meta name="description" content="Digital Library with 2500+ books across 9 categories">
+  <!-- CO1: CSS syntax (selectors, properties, values), Core selectors (element, class, id), Typography basics (font-family, font-size), Color representations (hex, rgb, hsl), Spacing (padding, margin, border) -->
+  <!-- CO2: Advanced CSS selectors (:hover, :focus, :nth-child), Typography styling (line-height, font-weight), Flexbox layout, CSS Grid layout, Block and inline-block layouts, Media queries and responsive design, CSS transitions and animations, CSS functions (calc, var), CSS custom properties (variables), Bootstrap utilities (grid, spacing, buttons, forms), SCSS basics (variables, nesting, mixins, extends), Theme management with CSS variables, Responsive layouts without frameworks, Interactive styling (hover, focus), Accessibility styling (focus outlines, contrast) -->
+  <link rel="stylesheet" href="project.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- CO2: Forms and form elements, Input types and attributes (placeholder, required, pattern), HTML5 form validation, Semantic HTML tags, Accessibility attributes (alt, aria-label) -->
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="login-page">
+    <div class="login-bg-circle top-right"></div>
+    <div class="login-bg-circle bottom-left"></div>
+    <div class="login-container">
+      <div class="login-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        <h1 class="logo-text">Digital<span class="text-primary">Library</span></h1>
+      </div>
+      <!-- Tabs -->
+      <div class="auth-card">
+        <div id="auth-tabs" class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Login</button>
+          <button class="auth-tab" data-tab="signup">Sign Up</button>
+        </div>
+        <div class="auth-body">
+          <!-- Login Form -->
+          <div id="login-form" class="auth-form active">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Demo: <span class="text-primary fw-600">demo</span> / <span
+                class="text-primary fw-600">Demo@123</span></p>
+            <div id="login-general-error" class="error-banner hidden"></div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input type="text" id="login-username" placeholder="Username" autocomplete="username">
+              </div>
+              <p id="login-username-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+                <button type="button" class="toggle-pass" data-target="login-password">👁</button>
+              </div>
+              <p id="login-password-error" class="field-error hidden"></p>
+            </div>
+            <button class="btn-primary" id="login-btn">Login</button>
+            <button class="btn-link" id="show-forgot">Forgot Password?</button>
+          </div>
+          <!-- Signup Form -->
+          <div id="signup-form" class="auth-form">
+            <h2 class="auth-title">Create Account</h2>
+            <div id="signup-success" class="success-banner hidden">✅ Account created! Redirecting to login...</div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input type="text" id="signup-username" placeholder="Username" maxlength="20">
+              </div>
+              <p id="signup-username-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <input type="email" id="signup-email" placeholder="Email">
+              </div>
+              <p id="signup-email-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" id="signup-password" placeholder="Password">
+                <button type="button" class="toggle-pass" data-target="signup-password">👁</button>
+              </div>
+              <p id="signup-password-error" class="field-error hidden"></p>
+              <div id="signup-strength" class="password-strength hidden">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" id="signup-confirm" placeholder="Confirm Password">
+              </div>
+              <p id="signup-confirm-error" class="field-error hidden"></p>
+            </div>
+            <button class="btn-primary" id="signup-btn">Sign Up</button>
+          </div>
+          <!-- Forgot Password Form -->
+          <div id="forgot-form" class="auth-form">
+            <div class="text-center mb-6">
+              <svg class="forgot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+                <path d="m21 2-9.6 9.6" />
+                <circle cx="7.5" cy="15.5" r="5.5" />
+              </svg>
+              <h2 class="auth-title">Reset Password</h2>
+              <p class="auth-subtitle">Enter your username and set a new password</p>
+            </div>
+            <div id="forgot-success" class="success-banner hidden">✅ Password reset! Redirecting to login...</div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input type="text" id="forgot-username" placeholder="Username">
+              </div>
+              <p id="forgot-username-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" id="forgot-newpass" placeholder="New Password">
+                <button type="button" class="toggle-pass" data-target="forgot-newpass">👁</button>
+              </div>
+              <p id="forgot-password-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-group">
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" id="forgot-confirm" placeholder="Confirm New Password">
+              </div>
+              <p id="forgot-confirm-error" class="field-error hidden"></p>
+            </div>
+            <button class="btn-primary" id="forgot-btn">Reset Password</button>
+            <button class="btn-link" id="back-to-login">← Back to Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-page" class="hidden">
+    <!-- CO2: Semantic HTML tags -->
+    <!-- Header -->
+    <header id="app-header" class="app-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <svg class="logo-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <h1 class="header-title">Digital<span class="text-primary">Library</span></h1>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" id="search-input" placeholder="Search 2,500+ books...">
+        </div>
+        <div id="reading-counter" class="reading-counter hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span id="reading-count">0</span> read
+        </div>
+        <div class="header-actions">
+          <button id="profile-btn" class="icon-btn" title="Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+          <button id="favorites-btn" class="icon-btn" title="Favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+          </button>
+          <button id="logout-btn" class="icon-btn danger" title="Logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16,17 21,12 16,7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="app-content">
+      <!-- Sidebar -->
+      <!-- CO2: Semantic HTML tags -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-inner">
+          <div id="sidebar-panel" class="sidebar-panel">
+            <h3 class="sidebar-title">Filters</h3>
+            <h4 class="sidebar-label">Categories</h4>
+            <!-- CO1: Lists -->
+            <ul id="category-list" class="category-list"></ul>
+            <div id="subcategory-section" class="hidden">
+              <h4 class="sidebar-label">Sub-Categories</h4>
+              <ul id="subcategory-list" class="subcategory-list"></ul>
+            </div>
+          </div>
+          <button id="toggle-sidebar" class="toggle-sidebar-btn" title="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="18" y="3" width="4" height="18" rx="1" />
+              <rect x="2" y="3" width="12" height="18" rx="1" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Book Grid -->
+      <!-- CO2: Semantic HTML tags -->
+      <section class="book-section">
+        <div class="book-section-header">
+          <div>
+            <h2 id="section-heading" class="section-heading">Welcome to the Library</h2>
+            <p id="book-count" class="book-count">0 books found</p>
+          </div>
+          <div class="sort-tabs">
+            <button class="sort-tab active" data-sort="all">All Books</button>
+            <button class="sort-tab" data-sort="new">New Arrivals</button>
+            <button class="sort-tab" data-sort="popular">Most Popular</button>
+          </div>
+        </div>
+        <button id="back-to-all" class="back-btn hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Back to All Books
+        </button>
+        <div id="book-grid" class="book-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-icon">📭</p>
+          <p class="empty-text">No books found</p>
+          <p class="empty-sub">Try a different category or search term</p>
+        </div>
+        <div id="pagination" class="pagination hidden">
+          <button id="prev-page" class="page-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="m15 18-6-6 6-6" />
+            </svg> Back
+          </button>
+          <span id="page-info" class="page-info"></span>
+          <button id="next-page" class="page-btn">
+            Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- READER MODAL -->
+  <div id="reader-modal" class="reader-modal hidden">
+    <div class="reader-header">
+      <!-- CO1: Images -->
+      <!-- CO2: Accessibility attributes (alt) -->
+      <img id="reader-cover" class="reader-cover" alt="Book cover">
+      <div class="reader-info">
+        <h2 id="reader-title" class="reader-book-title"></h2>
+        <p id="reader-meta" class="reader-meta"></p>
+        <div class="reader-progress-bar">
+          <div id="reader-progress" class="reader-progress-fill"></div>
+        </div>
+        <span id="reader-percent" class="reader-percent"></span>
+      </div>
+      <button id="reader-chapters-toggle" class="icon-btn mobile-only">☰</button>
+      <button id="reader-close" class="icon-btn">✕</button>
+    </div>
+    <div class="reader-body">
+      <div id="reader-chapter-list" class="reader-chapter-list">
+        <h3 class="sidebar-label">Chapters</h3>
+        <ul id="chapter-list-ul"></ul>
+      </div>
+      <div id="reader-content" class="reader-content"></div>
+    </div>
+    <div class="reader-footer">
+      <button id="reader-prev" class="page-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="m15 18-6-6 6-6" />
+        </svg> Previous
+      </button>
+      <span id="reader-page-info" class="page-info"></span>
+      <button id="reader-next" class="page-btn">
+        Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROFILE PANEL -->
+  <div id="profile-overlay" class="profile-overlay hidden"></div>
+  <div id="profile-panel" class="profile-panel hidden">
+    <div class="profile-header">
+      <h2 class="profile-title">User Profile</h2>
+      <button id="profile-close" class="icon-btn">✕</button>
+    </div>
+    <div class="profile-photo-section">
+      <div class="profile-avatar">
+        <div id="profile-avatar-inner" class="profile-avatar-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56"
+            class="avatar-placeholder">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <button id="photo-btn" class="photo-btn">📷</button>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" class="hidden">
+      <div id="photo-menu" class="photo-menu hidden">
+        <button id="change-photo" class="photo-menu-item">🖼 Add Photo</button>
+        <button id="remove-photo" class="photo-menu-item danger hidden">🗑 Remove Photo</button>
+      </div>
+      <h3 id="profile-username" class="profile-username"></h3>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        <p id="stat-books" class="stat-value">0</p>
+        <p class="stat-label">Books Read</p>
+      </div>
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <p id="stat-favs" class="stat-value">0</p>
+        <p class="stat-label">Favorites</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-icon">📈</p>
+        <p id="stat-chapters" class="stat-value">0</p>
+        <p class="stat-label">Chapters Read</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-icon">⏱</p>
+        <p id="stat-time" class="stat-value">0m</p>
+        <p class="stat-label">Est. Time</p>
+      </div>
+    </div>
+    <div class="reading-goal">
+      <div class="goal-header">
+        <p class="goal-label">Reading Goal</p>
+        <p id="goal-progress-text" class="goal-text">0/10 books</p>
+      </div>
+      <div class="goal-bar">
+        <div id="goal-bar-fill" class="goal-bar-fill"></div>
+      </div>
+    </div>
+    <div id="recently-read" class="recently-read hidden">
+      <h4 class="sidebar-label">Recently Read</h4>
+      <div id="recently-read-list"></div>
+    </div>
+  </div>
+
+  <!-- CO3: JavaScript expressions and operators, Conditional statements (if, else if, else, ternary), Loops (for, for...of, while), Functions (parameters, return), Arrow functions, Callback functions, Objects (properties and methods), Classes and inheritance (class, extends, super), Array methods (map, reduce, filter), Number literals (hexadecimal, scientific) -->
+  <!-- CO4: Event handling (click, input, change, submit), DOM manipulation (getElementById, querySelector, addEventListener), DOM content updates (innerHTML, textContent, style), Browser storage (localStorage, sessionStorage), Storage methods (setItem, getItem), Asynchronous programming (fetch, async, await), Promises (then, catch, chaining) -->
+  <!-- CO5: Exception handling, ES6 modules, JavaScript form validation, Dynamic user input handling, API integration, Performance optimization (minification, compression, lazy loading), CORS (Cross-Origin Resource Sharing), Project deployment -->
+  <script src="project.js"></script>
+</body>
+
+</html>
